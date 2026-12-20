@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121326">
+<title>Hẻm 27 • Mì Meo</title>
+<meta name="description" content="Ghé quán mì của những chú mèo lúc 2 giờ 17 sáng. Một góc Sài Gòn 3D tương tác trong đêm mưa.">
+<meta property="og:title" content="Hẻm 27 • Mì Meo">
+<meta property="og:description" content="Ghé quán mì đêm, chạm vào đầu bếp để gọi một tô mì và nghe tiếng mưa Sài Gòn.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ido241117.github.io/hem-27-mi-meo/">
+<meta property="og:image" content="https://ido241117.github.io/hem-27-mi-meo/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E">
+<style>
+/*fonts*/
+:root{color-scheme:dark;--ink:#1b1826;--gold:#ffce81;--paper:#fff4e2;--line:#ffeacc38;--g:clamp(16px,2.4vw,40px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#101124;color:var(--paper);font:500 14px Be,sans-serif;overflow:hidden;user-select:none}
+#art{display:block;position:fixed;width:100%;height:100%;inset:0;touch-action:none;cursor:grab;outline:0}
+#art.drag{cursor:grabbing}#art.active{cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;width:21px;height:21px;display:block;pointer-events:none}
+button{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;border:0;color:inherit;cursor:pointer;background:transparent;font:inherit;transition:background .2s,color .2s,transform .25s;padding:0;outline-offset:3px;white-space:nowrap}
+button:focus-visible{outline:2px solid var(--gold)}button:active{transform:scale(.94)}
+#wash{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#0f0e24a3,transparent 16%,transparent 80%,#08091fab);transition:opacity .3s}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:fixed;inset-inline:var(--g);pointer-events:none;transition:opacity .3s}
+header{top:max(23px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom))}
+header>*,footer>*{pointer-events:auto}
+#brand{text-shadow:0 2px 14px #10092687;display:flex;align-items:center;gap:12px}
+#brand svg{width:48px;height:48px;color:var(--gold);stroke-width:2.5;filter:drop-shadow(0 1px 8px #ff703280)}
+h1{font:400 29px/1.13 Tall;letter-spacing:2.8px;margin:0 0 6px}
+.sub{font-size:10px;letter-spacing:2px;font-weight:800}
+.sub b{color:var(--gold);padding:0 2px}
+#tools,nav{display:flex;gap:9px;align-items:center}
+.glass{background:rgba(16,17,36,.72);border:1px solid var(--line);border-radius:40px;box-shadow:0 5px 24px #07071f38,inset 0 1px 0 #ffffff09;backdrop-filter:blur(17px)}
+.round{height:44px;width:44px;border-radius:50%}
+#tools button:hover,.round:hover{background:#282943}
+#rain[aria-pressed=true]{color:#89edff}
+#rain[aria-pressed=false] path:last-child{display:none}
+#audio{padding:0 17px;height:44px;font-size:13px;font-weight:800}
+#audio[aria-pressed=true]{color:var(--gold)}
+#audio[aria-pressed=true] .off,#audio[aria-pressed=false] .on{display:none}
+nav{position:absolute;left:50%;transform:translateX(-50%);padding:5px;gap:2px}
+nav button{font-size:13px;font-weight:800;height:42px;border-radius:99px;padding:0 19px}
+nav button:not([aria-pressed=true]):hover{background:#ffffff14}
+nav button[aria-pressed=true]{background:var(--gold);color:var(--ink);box-shadow:0 1px 14px #ffab4238}
+nav button svg{width:19px;height:19px}
+#tip{display:flex;align-items:center;gap:12px;font-size:12px;color:#fff6e8e6;line-height:1.75;text-shadow:0 1px 7px #050412;pointer-events:none}
+#tip svg{width:23px;height:23px;color:var(--gold)}
+#hid{display:flex;gap:9px}
+#help{position:fixed;right:var(--g);bottom:90px;max-width:min(92vw,340px);padding:22px 26px;border-radius:22px;background:#141328ed;font-size:13px;line-height:1.7}
+#help p{margin:11px 0 0}#help strong{color:var(--gold);font-size:16px}
+#end{float:right;font-size:1.35em}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;justify-items:center;gap:12px;background:radial-gradient(ellipse at center,#23213f,#0b0b1b);color:var(--gold);transition:opacity .4s}
+#load svg{width:55px;height:55px;animation:flicker 1.57s ease-in-out infinite}
+@keyframes flicker{50%{opacity:.47}}
+#load.done{opacity:0;pointer-events:none}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:102px;opacity:0;pointer-events:none;transition:opacity .22s;color:var(--paper);padding:10px 18px;font-size:13px;white-space:nowrap}
+#msg.on{opacity:1}
+#hover{position:fixed;font-size:12px;color:var(--gold);padding:7px 13px;pointer-events:none}
+#show{position:fixed;bottom:var(--g);right:var(--g);opacity:.31}
+#show:hover{opacity:1}
+.clean header,.clean footer,.clean #wash,.clean #msg,.clean #hover,.clean #help,[hidden]{display:none!important}
+@media(max-width:1020px){#tip{visibility:hidden}nav button{padding:0 14px}}
+@media(max-width:770px){
+:root{--g:16px}
+header{top:max(17px,env(safe-area-inset-top))}footer{bottom:max(20px,env(safe-area-inset-bottom));height:52px}
+#brand{gap:7px}#brand svg{width:37px;height:37px}h1{font-size:22px;margin:0 0 4px;letter-spacing:2.1px}.sub{font-size:8px;letter-spacing:1px}
+#tools{gap:6px}.round,#audio{padding:0;width:38px;height:38px}#audio span{display:none}
+#hid{position:absolute;right:0;bottom:68px}
+nav button{flex:1;padding:0 12px;font-size:12px;gap:5px}#help{bottom:143px}
+#msg{bottom:142px}
+}
+@media(max-width:510px){
+nav{width:100%;padding:4px}nav button{flex-direction:column;gap:4px;height:52px;font-size:10.5px;padding:0 5px}
+nav button svg{width:18px;height:18px}#full{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+header{top:12px}footer{bottom:10px;height:37px}#brand svg{width:30px;height:30px}h1{font-size:19px}.sub,#tip,#audio span{display:none}
+#hid{position:absolute;right:0;bottom:0}#hid .round:first-child{display:none}
+.round,#audio{padding:0;width:35px;height:35px}nav{padding:3px}nav button{height:33px;font-size:11px;padding:0 12px}nav button svg{width:16px}
+#msg{bottom:64px}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 52 52"><path d="M6 30v-18q0-5 4-3l10 7q6-2 12 0l10-7q4-2 4 3v18M3 30h46q-5 14-23 14T3 30M19 48h14M11 25q3-4 6 0m18 0q3-4 6 0M24 24l2 2 2-2M20 9l-2-6m8 5V2m6 7 2-6"/></symbol>
+<symbol id="bowl" viewBox="0 0 24 24"><path d="M2 12h20c-1 6-5 8-10 8S3 18 2 12ZM8 22h8M7 9c2-2-3-3 0-6m5 6c2-2-3-3 0-6m5 6c2-2-3-3 0-6"/></symbol>
+</defs></svg>
+<canvas id="art" tabindex="0" aria-label="Quán mì đêm 3D. Kéo để đổi góc, cuộn để thu phóng. Phím 1 đến 4 đổi cảnh."></canvas>
+<div id="wash"></div>
+<header>
+<div id="brand"><svg><use href="#mark"/></svg><div><h1>HẺM 27</h1><div class="sub">SÀI GÒN <b>•</b> 02:17</div></div></div>
+<div id="tools">
+<button class="glass" id="audio" aria-pressed="false" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh (M)"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="off" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Bật âm thanh</span></button>
+<button class="round glass" id="rain" aria-pressed="true" aria-label="Bật hoặc tắt mưa" title="Mưa (R)"><svg viewBox="0 0 24 24"><path d="M6 14a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11 .8 4.2 4.2 0 1 1 1.2 8.2H6Z"/><path d="m8 17-1.5 3M13 17l-2.5 5M18 17l-1.5 3"/></svg></button>
+<button class="round glass" id="photo" aria-label="Lưu ảnh" title="Lưu ảnh không có giao diện (P)"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v10q0 1-2 1H4q-2 0-2-1V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button class="round glass" id="full" aria-label="Toàn màn hình" title="Toàn màn hình (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+</div>
+</header>
+<footer>
+<div id="tip"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span>Kéo xoay, cuộn thu phóng<br>Chạm vào mèo để chơi</span></div>
+<nav class="glass" aria-label="Góc máy">
+<button aria-pressed="true" title="Toàn cảnh (1)"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M2 9l2-6h16l2 6q-2.5 5-5 0-2.5 5-5 0-2.5 5-5 0-2.5 5-5 0ZM9 20v-6h6v6"/></svg>Toàn cảnh</button>
+<button title="Bếp mì (2)"><svg><use href="#bowl"/></svg>Bếp mì</button>
+<button title="Trên mái (3)"><svg viewBox="0 0 24 24"><path d="M3 13V4l5 3q4-1 8 0l5-3v9q0 7-9 7t-9-7Z"/><path d="M8 12v1m8-1v1m-5 2h2l-1 1Zm-8-1H1m20 0h2"/></svg>Trên mái</button>
+<button title="Bên hiên (4)"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M2 15q0-5 8-5l2 5h3l2-10h-4m4 0 3 12M5 7h5"/></svg>Bên hiên</button>
+</nav>
+<div id="hid">
+<button class="round glass" id="guide" aria-label="Hướng dẫn" title="Hướng dẫn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.4q-2 1-2 3.1M12 19h.01" stroke-width="2.4"/></svg></button>
+<button class="round glass" id="hide" title="Ẩn giao diện (H)" aria-label="Ẩn giao diện"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 5q8-2 13 7l-3 4M6 6l-4 6q5 9 14 6M10 10a3 3 0 0 0 4 4"/></svg></button>
+</div>
+</footer>
+<aside class="glass" id="help" hidden><button id="end" aria-label="Đóng">×</button><strong>Đêm ở hẻm 27</strong>
+<p>Kéo để xoay góc máy. Cuộn hoặc chụm hai ngón để thu phóng. Chọn lại một góc máy để trở về vị trí ban đầu.</p>
+<p>Chạm vào đầu bếp để gọi mì, vuốt nhẹ mèo cam hoặc trêu vị khách áo vàng. Chiếc xe bên hiên cũng biết trả lời đấy.</p>
+<p>Phím 1–4 đổi góc. M bật tiếng, R bật mưa, P lưu ảnh, H ẩn giao diện.</p></aside>
+<button hidden id="show" class="round glass" aria-label="Hiện giao diện" title="Hiện giao diện (H)"><svg viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div id="msg" role="status" class="glass"></div>
+<div id="hover" class="glass" hidden></div>
+<div id="load"><svg><use href="#bowl"/></svg><div>Đang nhóm bếp…</div></div>
+<!--licenses-->
+<script>/*code*/</script>
+</body></html>

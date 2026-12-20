@@ -1,0 +1,25 @@
+{
+  "name": "hem-mi-dem",
+  "version": "1.0.0",
+  "description": "Hẻm 27 | Mì Meo",
+  "main": "src/main.js",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test/check.cjs",
+    "model": "node test/export.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10"
+  }
+}

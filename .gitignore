@@ -1,0 +1,9 @@
+node_modules/
+test/*
+!test/*.cjs
+/Mi-Meo*.mp4
+/Mi-Meo*.jpg
+/Mi-Meo*.glb
+/*.zip
+.env*
+*.log
