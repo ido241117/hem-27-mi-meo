@@ -2,9 +2,9 @@
 
 02:17, Sài Gòn. Khách quen đội mưa ghé quán, đầu bếp đang vớt mì, còn ông chủ thì ngủ trên mái.
 
-[**Mở quán 3D trên trình duyệt**](https://ido241117.github.io/hem-27-mi-meo/) · [Tải trọn bộ](https://github.com/ido241117/hem-27-mi-meo/releases/latest/download/Hem-27-Mi-Meo.zip)
+[**Mở quán 3D trên trình duyệt**](https://3d.phanlethien.xyz/mi-meo/) · [Tải trọn bộ](https://github.com/ido241117/hem-27-mi-meo/releases/latest/download/Hem-27-Mi-Meo.zip)
 
-[![Quán Mì Meo giữa đêm mưa Sài Gòn](cover.jpg)](https://ido241117.github.io/hem-27-mi-meo/)
+[![Quán Mì Meo giữa đêm mưa Sài Gòn](cover.jpg)](https://3d.phanlethien.xyz/mi-meo/)
 
 ## Vào quán
 
